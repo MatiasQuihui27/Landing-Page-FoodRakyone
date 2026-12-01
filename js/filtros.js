@@ -8,8 +8,7 @@ function renderFiltros() {
     return `<p class="crumb">Inicio> Descubrir> Filtros</p>
         <h1>Filtrar ofertas</h1><p class="subtitle">Ajusta el radio, las categorías y el orden de los resultados.</p>
         <form style="max-width:560px" onsubmit="aplicarFiltros(event)">
-            <div class="form-group"><label>Radio de búsqueda</label>
-                <select id="f-radio">${[0.5, 1, 2].map(r => `<option value="${r}" ${b.radio === r ? 'selected' : ''}>${r} km</option>`).join('')}</select></div>
+            ${renderControlRadio()}
             <div class="form-group"><label>Ordenar por</label>
                 <select id="f-orden"><option value="precio">Menor precio</option><option value="descuento" ${b.orden === 'descuento' ? 'selected' : ''}>Mayor descuento</option></select></div>
             <div class="check-grid">${CATEGORIAS.map(([c, i]) =>
@@ -21,13 +20,12 @@ function renderFiltros() {
 
 function aplicarFiltros(e) {
     e.preventDefault();
-    state.busqueda.radio = parseFloat(document.getElementById('f-radio').value);
     state.busqueda.orden = document.getElementById('f-orden').value;
     navigate('resultados');
 }
 
 function limpiarFiltros() {
-    state.busqueda = { q: '', cats: [], orden: 'precio', radio: 1 };
+    state.busqueda = { q: '', cats: [], orden: 'precio', radio: state.busqueda.radio }; // el radio es una preferencia guardada: no se borra
     navigate('descubrir');
 }
 
@@ -39,4 +37,5 @@ function toggleFiltroCat(c) {
 document.addEventListener('DOMContentLoaded', () => {
     renderHeader();
     app.innerHTML = renderFiltros();
+    iniciarControlRadio();   // el radio se aplica y se guarda al soltar el deslizador
 });

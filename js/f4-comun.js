@@ -32,7 +32,7 @@ const ICONOS_F4 = { 'Panadería': '🍞', 'Lácteos': '🥛', 'Frutas': '🍎', 
 const FECHAS_CADUCIDAD = ['07/10/2026', '08/10/2026', '09/10/2026', '10/10/2026', '11/10/2026'];
 const FECHAS_RECOJO = ['07/10/2026', '08/10/2026'];
 const EMPAQUES = ['Empaque original sellado', 'Preparado en el día'];
-const PAGINAS_PRODUCTO = [1, 2, 3]; // ofertas que ya tienen pantalla producto-N.html
+const PAGINAS_PRODUCTO = [1, 2, 3, 4, 5, 6]; // ofertas que ya tienen pantalla producto-N.html
 const LOCAL_B2B = 'Puesto Verde · Mercado Santa Anita'; // caso de ejemplo del diseño (independiente de Bodega San Luis)
 
 // ---------- Campos de formulario (mismo marcado que el resto de formularios) ----------

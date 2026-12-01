@@ -12,6 +12,7 @@ function handleRegistroConsumidor(e) {
     state.user.correo = correo;
     state.role = 'consumidor';
     state.loggedIn = true;
+    cargarPreferenciaRadio(); // HU-09: aplica el radio que el usuario guardó en su cuenta
     navigate('cuenta-creada');
 }
 

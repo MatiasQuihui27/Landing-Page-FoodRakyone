@@ -1,14 +1,14 @@
 // descubrir.js — comportamiento de la pantalla "Descubrir".
 // Requiere state.js y shared.js (se cargan antes en el HTML).
 
-const zona = extra => `<div class="sidebar-box"><h3 class="azul">Tu zona activa</h3><p>📍 Av. Canadá 100, La Victoria</p><small>Radio: ${state.busqueda.radio} km</small></div>${extra || ''}`;
+const zona = extra => `<div class="sidebar-box"><h3 class="azul">Tu zona activa</h3><p>📍 Av. Canadá 100, La Victoria</p><small>Radio: ${state.busqueda.radio} km · <a href="#" onclick="navigate('mapa'); return false;">Cambiar</a></small></div>${extra || ''}`;
 
 const dinero = n => 'S/' + Number(n).toFixed(2);
 
 const CATEGORIAS = [["Panadería","🍞"],["Lácteos","🥛"],["Frutas","🍎"],["Comida preparada","🍲"]];
 
 function renderDescubrir() {
-    const b = state.busqueda, todas = state.ofertas;
+    const b = state.busqueda, todas = state.ofertas.filter(o => parseFloat(o.distance) <= b.radio); // HU-09: solo ofertas dentro del radio
     const ultima = todas.filter(o => o.type === 'Última oportunidad'), resto = todas.filter(o => o.type !== 'Última oportunidad');
     const categorias = `<div class="sidebar-box"><h3 class="azul">Categorías</h3><div class="cat-list">${CATEGORIAS.map(([c, i]) =>
         `<label><input type="checkbox" ${b.cats.includes(c) ? 'checked' : ''} onchange="toggleFiltroCat('${c}'); navigate('resultados')"> ${i} ${c}</label>`).join('')}</div></div>`;
@@ -23,12 +23,13 @@ function renderDescubrir() {
                 <button class="btn-outline" onclick="navigate('filtros')">Filtros</button>
                 <button class="btn-outline" onclick="navigate('mapa')">Ver en mapa</button>
             </div>
-            <h2>Última oportunidad</h2><div class="card-grid">${ultima.map(tarjeta).join('')}</div>
-            <h2>Ofertas disponibles</h2><div class="card-grid">${resto.map(tarjeta).join('')}</div>
+            ${todas.length ? '' : `<div class="alert">No hay ofertas dentro de ${b.radio} km. <a href="#" onclick="navigate('mapa'); return false;">Amplía el radio</a> para ver más.</div>`}
+            ${ultima.length ? `<h2>Última oportunidad</h2><div class="card-grid">${ultima.map(tarjeta).join('')}</div>` : ''}
+            ${resto.length ? `<h2>Ofertas disponibles</h2><div class="card-grid">${resto.map(tarjeta).join('')}</div>` : ''}
             <div class="stats">
                 <div><b>${todas.length}</b>ofertas hoy</div><div><b>${b.radio} km</b>radio</div>
-                <div><b>-${Math.max(...todas.map(o => -parseInt(o.discount)))}%</b>mayor descuento</div>
-                <div><b>${dinero(Math.min(...todas.map(o => o.price)))}</b>desde</div>
+                <div><b>${todas.length ? `-${Math.max(...todas.map(o => -parseInt(o.discount)))}%` : '—'}</b>mayor descuento</div>
+                <div><b>${todas.length ? dinero(Math.min(...todas.map(o => o.price))) : '—'}</b>desde</div>
             </div>
         </div><aside>${zona(categorias)}</aside></div>`;
 }

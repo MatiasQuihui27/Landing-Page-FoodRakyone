@@ -15,6 +15,7 @@ function handleLogin(e) {
         return;
     }
     state.loggedIn = true;
+    cargarPreferenciaRadio(); // HU-09: aplica el radio que el usuario guardó en su cuenta
     state.loginEmail = '';
     navigate('descubrir');
 }

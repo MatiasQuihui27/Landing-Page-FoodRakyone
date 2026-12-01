@@ -39,8 +39,15 @@
 <p class="crumb">Inicio> Descubrir> Filtros</p>
         <h1>Filtrar ofertas</h1><p class="subtitle">Ajusta el radio, las categorías y el orden de los resultados.</p>
         <form style="max-width:560px" onsubmit="aplicarFiltros(event)">
-            <div class="form-group"><label>Radio de búsqueda</label>
-                <select id="f-radio"><option value="0.5" >0.5 km</option><option value="1" selected>1 km</option><option value="2" >2 km</option></select></div>
+            <div class="radio-control" id="radio-control">
+        <div class="radio-control__cabecera">
+            <label for="radio-slider">Radio de búsqueda</label>
+            <output id="radio-valor" for="radio-slider">1 km</output>
+        </div>
+        <input type="range" id="radio-slider" min="0.5" max="5" step="0.5" value="1" aria-valuetext="1 km">
+        <div class="radio-control__escala" aria-hidden="true"><span>0.5 km</span><span>5 km</span></div>
+        <p class="radio-control__estado" id="radio-estado" role="status" aria-live="polite">Se guarda en tu cuenta para tus próximas sesiones.</p>
+    </div>
             <div class="form-group"><label>Ordenar por</label>
                 <select id="f-orden"><option value="precio">Menor precio</option><option value="descuento" >Mayor descuento</option></select></div>
             <div class="check-grid"><label class="check-item"><input type="checkbox"  onchange="toggleFiltroCat('Panadería')"> 🍞 Panadería</label><label class="check-item"><input type="checkbox"  onchange="toggleFiltroCat('Lácteos')"> 🥛 Lácteos</label><label class="check-item"><input type="checkbox"  onchange="toggleFiltroCat('Frutas')"> 🍎 Frutas</label><label class="check-item"><input type="checkbox"  onchange="toggleFiltroCat('Comida preparada')"> 🍲 Comida preparada</label></div>

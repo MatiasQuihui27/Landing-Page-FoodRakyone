@@ -140,6 +140,138 @@
     color: var(--blue);
 }
 
+/* HU-09: control deslizante del radio de búsqueda */
+.radio-control {
+    background: #fff;
+    border: 1px solid var(--blue-border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+}
+
+.radio-control__cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.radio-control__cabecera label {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.radio-control__cabecera output {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--blue);
+}
+
+.radio-control input[type="range"] {
+    width: 100%;
+    height: 28px;
+    cursor: pointer;
+    accent-color: var(--primary-green);
+    touch-action: pan-y;
+}
+
+.radio-control input[type="range"]:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+.radio-control__escala {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+
+.radio-control__estado {
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+/* HU-09: mapa interactivo con círculo de radio y marcadores */
+.mapa-interactivo {
+    position: relative;
+    height: clamp(230px, 42vw, 400px);
+}
+
+.mapa-interactivo .mapa-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    border-radius: 0;
+}
+
+.mapa-radio {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    border: 2px solid var(--blue);
+    background: rgba(29, 78, 216, 0.14);
+    border-radius: 50%;
+    pointer-events: none;
+    transition: width 0.3s ease, height 0.3s ease;
+}
+
+.mapa-centro {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    transform: translate(-50%, -50%);
+    background: var(--blue);
+    border: 3px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.25);
+}
+
+.mapa-pines {
+    position: absolute;
+    inset: 0;
+}
+
+.mapa-pin {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    background: none;
+    border: 0;
+    padding: 2px;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.4));
+}
+
+.mapa-pin:focus-visible {
+    outline: 3px solid var(--blue);
+    border-radius: 6px;
+}
+
+.mapa-resumen {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--blue);
+    margin-bottom: 12px;
+}
+
+.offer-card.resaltada {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mapa-radio {
+        transition: none;
+    }
+}
+
 @media (max-width: 768px) {
     .stats {
         grid-template-columns: repeat(2, 1fr);

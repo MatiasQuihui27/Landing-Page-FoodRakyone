@@ -1,7 +1,7 @@
 // resultados.js — comportamiento de la pantalla "Resultados".
 // Requiere state.js y shared.js (se cargan antes en el HTML).
 
-const zona = extra => `<div class="sidebar-box"><h3 class="azul">Tu zona activa</h3><p>📍 Av. Canadá 100, La Victoria</p><small>Radio: ${state.busqueda.radio} km</small></div>${extra || ''}`;
+const zona = extra => `<div class="sidebar-box"><h3 class="azul">Tu zona activa</h3><p>📍 Av. Canadá 100, La Victoria</p><small>Radio: ${state.busqueda.radio} km · <a href="#" onclick="navigate('mapa'); return false;">Cambiar</a></small></div>${extra || ''}`;
 
 const dinero = n => 'S/' + Number(n).toFixed(2);
 
@@ -40,7 +40,7 @@ function tarjeta(o) {
 }
 
 function limpiarFiltros() {
-    state.busqueda = { q: '', cats: [], orden: 'precio', radio: 1 };
+    state.busqueda = { q: '', cats: [], orden: 'precio', radio: state.busqueda.radio }; // el radio es una preferencia guardada
     navigate('descubrir');
 }
 

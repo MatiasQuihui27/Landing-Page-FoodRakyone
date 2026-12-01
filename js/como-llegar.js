@@ -27,6 +27,7 @@ function cargarReserva() {
         o.name === reserva.nombre && o.store === reserva.store
     );
     document.getElementById('nombre-comercio').textContent = reserva.store;
+    document.querySelector('.pin-destino').title = reserva.store;
     document.getElementById('distancia-comercio').textContent = oferta?.distance || 'distancia no disponible';
     document.getElementById('direccion-destino').textContent = direccion;
     document.getElementById('horario-recojo').textContent = reserva.recojo || 'Hoy · 18:00–20:00';

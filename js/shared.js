@@ -30,6 +30,8 @@ function navigate(view, params = {}) {
 
 function logout() {
     state.loggedIn = false;
+    // El radio elegido ya quedó guardado en la cuenta (HU-09); en el próximo inicio de sesión se vuelve a cargar.
+    state.busqueda = { q: '', cats: [], orden: 'precio', radio: RADIO.porDefecto };
     navigate('welcome');
 }
 
@@ -41,4 +43,38 @@ function renderHeader() {
     const activa = ['resultados', 'filtros', 'producto'].includes(v) ? 'descubrir'
         : ['perfil-consumidor', 'datos-local', 'editar-perfil'].includes(v) ? 'perfil' : v;
     document.querySelectorAll('[data-v]').forEach(a => a.classList.toggle('active', a.dataset.v === activa));
+}
+
+// ---------- HU-09: control deslizante del radio de búsqueda ----------
+const fmtKm = n => `${n} km`;
+
+function renderControlRadio() {
+    const r = state.busqueda.radio;
+    return `<div class="radio-control" id="radio-control">
+        <div class="radio-control__cabecera">
+            <label for="radio-slider">Radio de búsqueda</label>
+            <output id="radio-valor" for="radio-slider">${fmtKm(r)}</output>
+        </div>
+        <input type="range" id="radio-slider" min="${RADIO.min}" max="${RADIO.max}" step="${RADIO.paso}" value="${r}" aria-valuetext="${fmtKm(r)}">
+        <div class="radio-control__escala" aria-hidden="true"><span>${fmtKm(RADIO.min)}</span><span>${fmtKm(RADIO.max)}</span></div>
+        <p class="radio-control__estado" id="radio-estado" role="status" aria-live="polite">Se guarda en tu cuenta para tus próximas sesiones.</p>
+    </div>`;
+}
+
+// CA01: mientras se arrastra solo cambia el número; CA02: al soltar (evento "change") se aplica,
+// se guarda (CA03) y se avisa con onSoltar(km) para que la pantalla actualice mapa y lista.
+function iniciarControlRadio(onSoltar) {
+    const slider = document.getElementById('radio-slider');
+    if (!slider) return;
+    const valor = document.getElementById('radio-valor'), estado = document.getElementById('radio-estado');
+    const mostrar = km => { valor.textContent = fmtKm(km); slider.setAttribute('aria-valuetext', fmtKm(km)); };
+    slider.addEventListener('input', () => mostrar(slider.value));
+    slider.addEventListener('change', () => {
+        const guardado = establecerRadio(slider.value);
+        mostrar(state.busqueda.radio);
+        estado.textContent = guardado
+            ? `Radio guardado: ${fmtKm(state.busqueda.radio)}.`
+            : 'No se pudo guardar tu preferencia en este navegador; solo se aplicará en esta sesión.';
+        if (onSoltar) onSoltar(state.busqueda.radio);
+    });
 }
