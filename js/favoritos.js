@@ -10,7 +10,7 @@ function renderFavoritos() {
                 <small style="color: var(--text-muted);">${store.address}</small><br>
                 <small style="color: var(--text-muted);">⭐ ${store.rating}</small>
             </div>
-            <button class="btn-green">Ver comercio</button>
+            <button class="btn-green" onclick="state.comercioPublicoSel='${store.name}'; navigate('ficha-comercio')">Ver comercio</button>
         </div>
     `).join('');
 

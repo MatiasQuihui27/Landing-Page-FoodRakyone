@@ -41,6 +41,13 @@ function handleGuardarHorarios(e) {
     state.horarios = nuevo;
     state.horariosBorrador = null;
     state.horarioError = null;
+    const refDia = nuevo['Miércoles'] || nuevo['Lunes'];
+    if (refDia) {
+        (state.inventario || []).forEach(item => { item.ini = refDia.ini; item.fin = refDia.fin; });
+        (state.ofertas || []).forEach(of => {
+            if (of.store === state.comercio.nombre) { of.ini = refDia.ini; of.fin = refDia.fin; }
+        });
+    }
     navigate(F4.horariosOk);
 }
 

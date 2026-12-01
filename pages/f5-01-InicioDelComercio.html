@@ -38,10 +38,10 @@
         <div class="dashboard-heading">
             <div>
                 <h1>Inicio del comercio</h1>
-                <p>Bodega San Luis · Octubre 2026 · Mes actual</p>
+                <p id="comercio-subtitulo">Bodega San Luis · Octubre 2026 · Mes actual</p>
             </div>
             <div class="heading-status">
-                <span class="date-chip">07/10/2026 · 18:00–20:00</span>
+                <span class="date-chip" id="chip-ventana">07/10/2026 · 18:00–20:00</span>
                 <span class="active-chip">Local activo</span>
             </div>
         </div>
@@ -51,18 +51,18 @@
                 <div class="metrics">
                     <article class="metric-card">
                         <p>Capital recuperado · Octubre</p>
-                        <strong>S/60.00</strong>
+                        <strong id="metrica-capital">S/60.00</strong>
                         <small>Sólo ventas entregadas</small>
                     </article>
                     <article class="metric-card">
                         <p>Unidades rescatadas · Octubre</p>
-                        <strong>6</strong>
+                        <strong id="metrica-unidades">6</strong>
                         <small>Sólo recojos confirmados</small>
                     </article>
                     <article class="metric-card">
                         <p>Pendientes del día</p>
-                        <strong>2</strong>
-                        <small>07/10/2026 · límite 20:00</small>
+                        <strong id="metrica-pendientes">2</strong>
+                        <small id="metrica-limite">07/10/2026 · límite 20:00</small>
                     </article>
                 </div>
 
@@ -73,36 +73,27 @@
                 </div>
 
                 <h2 class="section-title">Próxima entrega</h2>
-                <article class="delivery-card">
-                    <p class="delivery-name">R-1042 · Pagada · Pendiente</p>
-                    <p><strong>Pack de pan × 2</strong></p>
-                    <p>Ana Torres · Límite hoy 20:00</p>
-                    <p>Ventana: 18:00–20:00 · Total S/20.00</p>
-                    <div class="delivery-actions">
-                        <button type="button" onclick="alert('Detalle de la reserva R-1042')">Ver detalle</button>
-                        <button type="button" onclick="alert('Validación de código')">Validar código</button>
-                    </div>
-                </article>
+                <div id="proxima-entrega-contenedor"></div>
             </section>
 
             <aside class="management-card">
                 <h2>Gestión del local</h2>
-                <p>Bodega San Luis</p>
-                <p>Horario: 18:00–20:00</p>
-                <p>Categorías: Panadería y Lácteos</p>
+                <p id="gestion-nombre">Bodega San Luis</p>
+                <p id="gestion-horario">Horario: 18:00–20:00</p>
+                <p id="gestion-categorias">Categorías: Panadería y Lácteos</p>
 
                 <hr>
 
                 <h3>Resumen del mes</h3>
-                <div class="summary-row"><span class="summary-icon">S</span><span>Capital: S/60.00 (sólo entregas confirmadas)</span></div>
-                <div class="summary-row"><span class="summary-icon">U</span><span>6 unidades rescatadas este mes</span></div>
-                <div class="summary-row"><span class="summary-icon">P</span><span>2 entregas pendientes hoy</span></div>
+                <div class="summary-row"><span class="summary-icon">S</span><span id="resumen-capital">Capital: S/60.00 (sólo entregas confirmadas)</span></div>
+                <div class="summary-row"><span class="summary-icon">U</span><span id="resumen-unidades">6 unidades rescatadas este mes</span></div>
+                <div class="summary-row"><span class="summary-icon">P</span><span id="resumen-pendientes">2 entregas pendientes hoy</span></div>
 
                 <hr>
 
                 <div class="address-card">
-                    <strong>Av. Canadá 120, La Victoria</strong>
-                    <span>Ventana de recojo: 18:00–20:00 hoy</span>
+                    <strong id="gestion-direccion">Av. Canadá 120, La Victoria</strong>
+                    <span id="gestion-ventana">Ventana de recojo: 18:00–20:00 hoy</span>
                 </div>
             </aside>
         </div>
@@ -110,6 +101,46 @@
 
     <script src="../js/state.js"></script>
     <script src="../js/shared.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cap = Number(state.metricasComercio?.capital ?? 60);
+            const uni = Number(state.metricasComercio?.unidades ?? 6);
+            const pendientes = (state.reservasComercio || []).filter(r => r.estado === 'pendiente');
+            const ventana = obtenerVentanaComercio();
+            const capFmt = 'S/' + cap.toFixed(2);
+
+            document.getElementById('comercio-subtitulo').textContent = `${state.comercio.nombre} · Octubre 2026 · Mes actual`;
+            document.getElementById('chip-ventana').textContent = `07/10/2026 · ${ventana}`;
+            document.getElementById('metrica-capital').textContent = capFmt;
+            document.getElementById('metrica-unidades').textContent = String(uni);
+            document.getElementById('metrica-pendientes').textContent = String(pendientes.length);
+            document.getElementById('metrica-limite').textContent = `07/10/2026 · límite ${ventana.split('–')[1] || '20:00'}`;
+
+            document.getElementById('gestion-nombre').textContent = state.comercio.nombre;
+            document.getElementById('gestion-horario').textContent = `Horario: ${ventana}`;
+            document.getElementById('gestion-categorias').textContent = `Categorías: ${(state.comercio.categorias || []).join(', ') || 'Sin categorías'}`;
+            document.getElementById('gestion-direccion').textContent = state.comercio.direccion;
+            document.getElementById('gestion-ventana').textContent = `Ventana de recojo: ${ventana} hoy`;
+
+            document.getElementById('resumen-capital').textContent = `Capital: ${capFmt} (sólo entregas confirmadas)`;
+            document.getElementById('resumen-unidades').textContent = `${uni} unidades rescatadas este mes`;
+            document.getElementById('resumen-pendientes').textContent = `${pendientes.length} entregas pendientes hoy`;
+
+            const prox = pendientes[0];
+            const cont = document.getElementById('proxima-entrega-contenedor');
+            cont.innerHTML = prox ? `
+                <article class="delivery-card">
+                    <p class="delivery-name">${prox.ref} · Pagada · Pendiente</p>
+                    <p><strong>${prox.producto} × ${prox.cantidad}</strong></p>
+                    <p>${prox.consumidor} · Límite hoy ${prox.limite}</p>
+                    <p>Ventana: ${prox.ventana} · Total S/${Number(prox.total).toFixed(2)}</p>
+                    <div class="delivery-actions">
+                        <button type="button" onclick="navigate('f5-04-ReservasDeHoy')">Ver detalle</button>
+                        <button type="button" onclick="sessionStorage.setItem('foodrakyone-ref-validar', '${prox.ref}'); navigate('f5-07-validarCodigoDeRecojo')">Validar código</button>
+                    </div>
+                </article>` : '<div class="alert">No quedan entregas pendientes para hoy.</div>';
+        });
+    </script>
 </body>
 
 </html>

@@ -74,10 +74,10 @@
         <div class="dashboard-heading">
             <div>
                 <h1>Reservas de hoy</h1>
-                <p>07/10/2026 · 2 entregas pendientes · Horario límite más próximo primero.</p>
+                <p id="subtitulo-reservas-hoy">07/10/2026 · 2 entregas pendientes · Horario límite más próximo primero.</p>
             </div>
             <div class="heading-status">
-                <span class="date-chip">Horario recojo: 18:00–20:00</span>
+                <span class="date-chip" id="chip-horario-hoy">Horario recojo: 18:00–20:00</span>
             </div>
         </div>
 
@@ -90,52 +90,61 @@
                 </div>
 
                 <h2 class="section-title">Por hora límite</h2>
-
-                <article class="delivery-card">
-                    <p class="delivery-name">R-1042 · Pagada · Pendiente</p>
-                    <p><strong>Pack de pan × 2</strong></p>
-                    <p>Ana Torres · Límite hoy 20:00</p>
-                    <p>Ventana: 18:00–20:00 · Total S/20.00</p>
-                    <div class="delivery-actions">
-                        <button type="button" onclick="navigate('detalle-reserva')">Ver detalle</button>
-                        <button type="button" onclick="navigate('f5-07-validarCodigoDeRecojo')">Validar código</button>
-                    </div>
-                </article>
-
-                <article class="delivery-card">
-                    <p class="delivery-name">R-1044 · Pagada · Pendiente</p>
-                    <p><strong>Leche sellada 1 L × 1</strong></p>
-                    <p>Luis Pérez · Límite hoy 20:00</p>
-                    <p>Ventana: 18:00–20:00 · Total S/4.00</p>
-                    <div class="delivery-actions">
-                        <button type="button" onclick="navigate('detalle-reserva')">Ver detalle</button>
-                        <button type="button" onclick="navigate('f5-07-validarCodigoDeRecojo')">Validar código</button>
-                    </div>
-                </article>
+                <div id="lista-pendientes-hoy"></div>
             </section>
 
             <aside class="management-card">
                 <h2>Orden y estado</h2>
-                <p>Ambas reservas terminan a las 20:00. En caso de empate se muestra primero la más antigua.</p>
+                <p>Las reservas se ordenan por hora límite más próxima.</p>
                 <p>Una reserva entregada desaparece de pendientes.</p>
 
                 <hr>
 
                 <h3>Tu local hoy</h3>
-                <p>Bodega San Luis</p>
-                <p>Av. Canadá 120, La Victoria</p>
-                <p>Ventana: 18:00–20:00</p>
+                <p id="aside-local-nombre">Bodega San Luis</p>
+                <p id="aside-local-dir">Av. Canadá 120, La Victoria</p>
+                <p id="aside-local-ventana">Ventana: 18:00–20:00</p>
 
-                <div class="pending-total-box">
-                    <strong>Total pendiente: S/24.00</strong>
-                    <p>R-1042: S/20.00 · R-1044: S/4.00</p>
-                </div>
+                <div class="pending-total-box" id="caja-total-pendiente"></div>
             </aside>
         </div>
     </main>
 
     <script src="../js/state.js"></script>
     <script src="../js/shared.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const pendientes = (state.reservasComercio || []).filter(r => r.estado === 'pendiente');
+            const ventana = obtenerVentanaComercio();
+            const n = pendientes.length;
+
+            document.getElementById('subtitulo-reservas-hoy').textContent =
+                `07/10/2026 · ${n} ${n === 1 ? 'entrega pendiente' : 'entregas pendientes'} · Horario límite más próximo primero.`;
+            document.getElementById('chip-horario-hoy').textContent = `Horario recojo: ${ventana}`;
+            document.getElementById('aside-local-nombre').textContent = state.comercio.nombre;
+            document.getElementById('aside-local-dir').textContent = state.comercio.direccion;
+            document.getElementById('aside-local-ventana').textContent = `Ventana: ${ventana}`;
+
+            const lista = document.getElementById('lista-pendientes-hoy');
+            lista.innerHTML = n ? pendientes.map(r => `
+                <article class="delivery-card">
+                    <p class="delivery-name">${r.ref} · Pagada · Pendiente</p>
+                    <p><strong>${r.producto} × ${r.cantidad}</strong></p>
+                    <p>${r.consumidor} · Límite hoy ${r.limite}</p>
+                    <p>Ventana: ${r.ventana} · Total S/${Number(r.total).toFixed(2)}</p>
+                    <div class="delivery-actions">
+                        <button type="button" onclick="sessionStorage.setItem('foodrakyone-ref-validar', '${r.ref}'); navigate('f5-07-validarCodigoDeRecojo')">Validar código</button>
+                    </div>
+                </article>`).join('')
+                : '<div class="alert">No hay reservas pendientes por entregar hoy.</div>';
+
+            const suma = pendientes.reduce((acc, r) => acc + Number(r.total || 0), 0);
+            const desglose = pendientes.map(r => `${r.ref}: S/${Number(r.total).toFixed(2)}`).join(' · ');
+            document.getElementById('caja-total-pendiente').innerHTML = `
+                <strong>Total pendiente: S/${suma.toFixed(2)}</strong>
+                <p>${desglose || 'Sin montos pendientes'}</p>`;
+        });
+    </script>
 </body>
 
 </html>

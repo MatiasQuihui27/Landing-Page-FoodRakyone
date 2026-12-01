@@ -15,15 +15,15 @@
     <a class="skip" href="#app">Saltar al contenido</a>
 
     <header id="main-header">
-        <a class="logo" href="#" onclick="navigate('inicio'); return false;">
+        <a class="logo" href="#" onclick="navigate('f5-01-InicioDelComercio'); return false;">
             <img src="../assets/images/Logo.png" alt="Logo FoodRakyone" class="logo-img">
             <span>FoodRakyone</span>
         </a>
 
         <nav class="nav-links menu merchant-nav" aria-label="Principal">
-            <a href="#" data-v="inicio" onclick="navigate('inicio'); return false;">[Inicio]</a>
+            <a href="#" data-v="inicio" onclick="navigate('f5-01-InicioDelComercio'); return false;">[Inicio]</a>
             <a href="#" data-v="descubrir" onclick="navigate('f4-01-InventarioDeOfertas'); return false;">Ofertas</a>
-            <a href="#" data-v="reservas" onclick="navigate('reservas'); return false;">Reservas</a>
+            <a href="#" data-v="reservas" onclick="navigate('f5-04-ReservasDeHoy'); return false;">Reservas</a>
             <a href="#" data-v="al-por-mayor" onclick="navigate('al-por-mayor'); return false;">Minoristas</a>
             <a href="#" data-v="datos-local" onclick="navigate('datos-local'); return false;">Configuración</a>
         </nav>
@@ -42,7 +42,7 @@
                 <h1>Historial del comercio</h1>
                 <p class="subtitle">Entregadas y canceladas diferenciadas · Recientes primero.</p>
             </div>
-            <span class="summary-pill">3 recogidas · 1 cancelada</span>
+            <span class="summary-pill" id="pill-resumen-historial">2 recogidas · 1 cancelada</span>
         </div>
 
         <div class="grid-2">
@@ -50,62 +50,27 @@
                 <h2>Estados del historial</h2>
                 <div class="check-grid">
                     <label class="check-item">
-                        <input type="checkbox" checked>
+                        <input type="checkbox" id="chk-entregadas" checked onchange="renderHistorial()">
                         Entregadas
                     </label>
                     <label class="check-item">
-                        <input type="checkbox" checked>
+                        <input type="checkbox" id="chk-canceladas" checked onchange="renderHistorial()">
                         Canceladas
                     </label>
                 </div>
 
                 <h2>Registro de reservas</h2>
-                <div class="history-list">
-                    <article class="history-card">
-                        <p><strong>Recogida · 07/10/2026, 19:45</strong></p>
-                        <p><strong>R-1042 · Pack de pan × 2 · S/20.00</strong></p>
-                        <p class="history-meta">Ana Torres · Código 482731 · Incluida en capital y unidades del mes</p>
-                        <button type="button" class="btn">Ver detalle</button>
-                    </article>
-
-                    <article class="history-card">
-                        <p><strong>Cancelada · 07/10/2026, 18:00</strong></p>
-                        <p><strong>R-1041 · Leche sellada × 1 · S/4.00 · No suma ingreso entregado</strong></p>
-                        <p class="history-meta">Elena Ruiz · Stock liberado: 1 unidad · No se cuenta como comida rescatada</p>
-                        <button type="button" class="btn">Ver detalle</button>
-                    </article>
-
-                    <article class="history-card">
-                        <p><strong>Recogida · 06/10/2026, 19:00</strong></p>
-                        <p><strong>R-1040 · Pack de pan × 3 · S/30.00</strong></p>
-                        <p class="history-meta">Ana Torres · Incluida en el acumulado anterior</p>
-                        <button type="button" class="btn">Ver detalle</button>
-                    </article>
-
-                    <article class="history-card">
-                        <p><strong>Recogida · 05/10/2026, 19:15</strong></p>
-                        <p><strong>R-1038 · Pack de pan × 3 · S/30.00</strong></p>
-                        <p class="history-meta">Mario Díaz · Incluida en el acumulado anterior</p>
-                        <button type="button" class="btn">Ver detalle</button>
-                    </article>
-                </div>
+                <div class="history-list" id="lista-historial-comercio"></div>
             </div>
 
             <aside class="aside-box">
                 <strong>Tu local</strong>
-                <p>Bodega San Luis<br>Av. Canadá 120, La Victoria<br>Recojos: 18:00–20:00</p>
+                <p id="hist-local">Bodega San Luis<br>Av. Canadá 120, La Victoria<br>Recojos: 18:00–20:00</p>
                 <hr>
                 <h4>Acumulado del mes · Octubre</h4>
 
-                <div class="stat-card">
-                    <strong>Capital: S/80.00</strong>
-                    <small>R-1042 S/20 + R-1040 S/30 + R-1038 S/30</small>
-                </div>
-
-                <div class="stat-card">
-                    <strong>Unidades rescatadas: 8</strong>
-                    <small>Sólo las 3 Recogidas suman; la cancelada no.</small>
-                </div>
+                <div class="stat-card" id="hist-stat-capital"></div>
+                <div class="stat-card" id="hist-stat-unidades"></div>
             </aside>
         </div>
     </main>
@@ -115,17 +80,55 @@
         <p><a href="#" onclick="alert('Centro de ayuda FoodRakyone'); return false;">Ayuda</a></p>
     </footer>
 
-    <!-- Barra inferior para Mobile (visible solo en pantallas angostas) -->
     <nav id="bottom-nav" class="bottom-nav" aria-label="Navegación móvil" hidden>
-        <a href="inicio.html"><span>🏠</span>Inicio</a>
-        <a href="ofertas.html"><span>🏷️</span>Ofertas</a>
-        <a href="reservas.html"><span>🧾</span>Reservas</a>
-        <a href="minoristas.html"><span>📦</span>Minoristas</a>
-        <a href="configuracion.html"><span>⚙️</span>Configuración</a>
+        <a href="#" onclick="navigate('f5-01-InicioDelComercio'); return false;"><span>🏠</span>Inicio</a>
+        <a href="#" onclick="navigate('f4-01-InventarioDeOfertas'); return false;"><span>🏷️</span>Ofertas</a>
+        <a href="#" onclick="navigate('f5-04-ReservasDeHoy'); return false;"><span>🧾</span>Reservas</a>
+        <a href="#" onclick="navigate('al-por-mayor'); return false;"><span>📦</span>Minoristas</a>
+        <a href="#" onclick="navigate('datos-local'); return false;"><span>⚙️</span>Configuración</a>
     </nav>
 
     <script src="../js/state.js"></script>
     <script src="../js/shared.js"></script>
+    <script>
+        function renderHistorial() {
+            const verEntregadas = document.getElementById('chk-entregadas').checked;
+            const verCanceladas = document.getElementById('chk-canceladas').checked;
+            const todo = state.historialComercio || [];
+            const recogidas = todo.filter(x => x.estado === 'recogida');
+            const canceladas = todo.filter(x => x.estado === 'cancelada');
+
+            document.getElementById('pill-resumen-historial').textContent =
+                `${recogidas.length} recogida${recogidas.length === 1 ? '' : 's'} · ${canceladas.length} cancelada${canceladas.length === 1 ? '' : 's'}`;
+
+            const filtrados = todo.filter(item =>
+                (item.estado === 'recogida' && verEntregadas) || (item.estado === 'cancelada' && verCanceladas)
+            );
+
+            document.getElementById('lista-historial-comercio').innerHTML = filtrados.map(item => item.estado === 'recogida' ? `
+                <article class="history-card">
+                    <p><strong>Recogida · ${item.fecha}</strong></p>
+                    <p><strong>${item.ref} · ${item.producto} × ${item.cantidad} · S/${Number(item.total).toFixed(2)}</strong></p>
+                    <p class="history-meta">${item.consumidor} · Código ${item.codigo} · Incluida en capital y unidades del mes</p>
+                </article>` : `
+                <article class="history-card">
+                    <p><strong>Cancelada · ${item.fecha}</strong></p>
+                    <p><strong>${item.ref} · ${item.producto} × ${item.cantidad} · S/${Number(item.total).toFixed(2)} · No suma ingreso entregado</strong></p>
+                    <p class="history-meta">${item.consumidor} · Stock liberado · No se cuenta como comida rescatada</p>
+                </article>`).join('');
+
+            const cap = Number(state.metricasComercio?.capital ?? 60);
+            const uni = Number(state.metricasComercio?.unidades ?? 6);
+            document.getElementById('hist-stat-capital').innerHTML = `
+                <strong>Capital: S/${cap.toFixed(2)}</strong>
+                <small>Suma acumulada de entregas confirmadas</small>`;
+            document.getElementById('hist-stat-unidades').innerHTML = `
+                <strong>Unidades rescatadas: ${uni}</strong>
+                <small>Sólo las ${recogidas.length} Recogidas suman; las canceladas no.</small>`;
+        }
+
+        document.addEventListener('DOMContentLoaded', renderHistorial);
+    </script>
 </body>
 
 </html>

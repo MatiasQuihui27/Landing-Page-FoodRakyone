@@ -114,3 +114,38 @@ function guardarEstado() {
     try { sessionStorage.setItem('foodrakyone-state', JSON.stringify(state)); } catch (e) { }
 }
 window.addEventListener('pagehide', guardarEstado);
+
+
+// ---------- Sincronización dinámica para PA-57, PA-66, PA-69, PA-77, PA-78, PA-81, PA-82, PA-84, PA-87, PA-90 ----------
+if (!state.reservasComercio) {
+    state.reservasComercio = [
+        { ref: 'R-1042', consumidor: 'Ana Torres', telefono: '912 345 678', producto: 'Pack de pan', cantidad: 2, unidad: 'packs', total: 20.00, fecha: '07/10/2026', ventana: '18:00–20:00', limite: '20:00', codigo: '482731', estado: 'pendiente' },
+        { ref: 'R-1044', consumidor: 'Luis Pérez', telefono: '988 111 222', producto: 'Leche sellada 1 L', cantidad: 1, unidad: 'unidad', total: 4.00, fecha: '07/10/2026', ventana: '18:00–20:00', limite: '20:00', codigo: '591024', estado: 'pendiente' }
+    ];
+}
+if (!state.historialComercio) {
+    state.historialComercio = [
+        { ref: 'R-1041', consumidor: 'Elena Ruiz', producto: 'Leche sellada', cantidad: 1, unidad: 'unidad', total: 4.00, fecha: '07/10/2026, 18:00', codigo: '330192', estado: 'cancelada' },
+        { ref: 'R-1040', consumidor: 'Ana Torres', producto: 'Pack de pan', cantidad: 3, unidad: 'packs', total: 30.00, fecha: '06/10/2026, 19:00', codigo: '774120', estado: 'recogida' },
+        { ref: 'R-1038', consumidor: 'Mario Díaz', producto: 'Pack de pan', cantidad: 3, unidad: 'packs', total: 30.00, fecha: '05/10/2026, 19:15', codigo: '619845', estado: 'recogida' }
+    ];
+}
+if (!state.metricasComercio) {
+    state.metricasComercio = { capital: 60.00, unidades: 6 };
+}
+
+function obtenerVentanaComercio() {
+    const h = state.horarios && state.horarios['Miércoles'] ? state.horarios['Miércoles'] : { ini: '18:00', fin: '20:00' };
+    return `${h.ini}–${h.fin}`;
+}
+
+function obtenerHorarioOferta(o) {
+    if (o && o.ini && o.fin) return `${o.ini}–${o.fin}`;
+    if (o && o.store === state.comercio.nombre) return obtenerVentanaComercio();
+    return '18:00–20:00';
+}
+
+function validarHoraDentroDeVentana(horaSel, ventanaStr) {
+    const [ini, fin] = String(ventanaStr || '18:00–20:00').split('–');
+    return horaSel >= ini && horaSel <= fin;
+}

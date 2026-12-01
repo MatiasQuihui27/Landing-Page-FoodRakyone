@@ -15,15 +15,15 @@
     <a class="skip" href="#app">Saltar al contenido</a>
 
     <header id="main-header">
-        <a class="logo" href="#" onclick="navigate('inicio'); return false;">
+        <a class="logo" href="#" onclick="navigate('f5-01-InicioDelComercio'); return false;">
             <img src="../assets/images/Logo.png" alt="Logo FoodRakyone" class="logo-img">
             <span>FoodRakyone</span>
         </a>
 
         <nav class="nav-links menu merchant-nav" aria-label="Principal">
-            <a href="#" data-v="inicio" onclick="navigate('inicio'); return false;">Inicio</a>
+            <a href="#" data-v="inicio" onclick="navigate('f5-01-InicioDelComercio'); return false;">Inicio</a>
             <a href="#" data-v="descubrir" onclick="navigate('f4-01-InventarioDeOfertas'); return false;">Ofertas</a>
-            <a href="#" data-v="reservas" onclick="navigate('reservas'); return false;">[Reservas]</a>
+            <a href="#" data-v="reservas" onclick="navigate('f5-04-ReservasDeHoy'); return false;">[Reservas]</a>
             <a href="#" data-v="al-por-mayor" onclick="navigate('al-por-mayor'); return false;">Minoristas</a>
             <a href="#" data-v="datos-local" onclick="navigate('datos-local'); return false;">Configuración</a>
         </nav>
@@ -38,7 +38,7 @@
     <!-- Validar código de recojo -->
     <main id="app" class="container">
         <h1>Validar código de recojo</h1>
-        <p class="subtitle">Escanea el QR o ingresa el código numérico presentado por el consumidor.</p>
+        <p class="subtitle">Escanea el QR o ingresa el código numérico de 6 dígitos presentado por el consumidor.</p>
 
         <div class="grid-2">
             <div>
@@ -48,25 +48,25 @@
                     <p>Área de escáner placeholder · Encuadra el QR del consumidor</p>
                 </div>
 
-                <button type="button" class="btn btn-block">Abrir escáner</button>
+                <button type="button" class="btn btn-block" onclick="simularEscaneo()">Abrir escáner</button>
 
-                <div class="form-group">
-                    <label for="codigo-numerico">Código numérico</label>
-                    <input type="text" id="codigo-numerico" value="482731" maxlength="6">
+                <div class="form-group" style="margin-top:14px;">
+                    <label for="codigo-numerico">Código numérico (6 dígitos)</label>
+                    <input type="text" id="codigo-numerico" value="482731" maxlength="6" placeholder="Ej. 482731">
                     <span class="helper-text">Código único de la reserva. También puedes ingresarlo manualmente.</span>
                 </div>
 
+                <div id="error-codigo" class="alert error" hidden></div>
+
                 <div class="btn-group">
-                    <button type="button" class="btn"
-                        onclick="window.location.href='f5-10-entregaConfirmada.html'">Validar código</button>
-                    <button type="button" class="btn btn-outline"
-                        onclick="window.location.href='pendientes.html'">Cancelar</button>
+                    <button type="button" class="btn" onclick="validarCodigoRecojo()">Validar código</button>
+                    <button type="button" class="btn btn-outline" onclick="navigate('f5-04-ReservasDeHoy')">Cancelar</button>
                 </div>
             </div>
 
             <aside class="aside-box">
                 <strong>Tu local</strong>
-                <p>Bodega San Luis<br>Av. Canadá 120, La Victoria<br>Recojos: 18:00–20:00</p>
+                <p id="validar-local-info">Bodega San Luis<br>Av. Canadá 120, La Victoria<br>Recojos: 18:00–20:00</p>
                 <hr>
                 <h4>Cómo validar</h4>
 
@@ -83,10 +83,7 @@
                     <span>Confirma la entrega física del producto</span>
                 </div>
 
-                <div class="stat-card">
-                    <strong>Pendiente: R-1042</strong>
-                    <small>Pack de pan × 2 · Ana Torres · S/20.00</small>
-                </div>
+                <div class="stat-card" id="card-pendiente-ejemplo"></div>
             </aside>
         </div>
     </main>
@@ -96,17 +93,64 @@
         <p><a href="#" onclick="alert('Centro de ayuda FoodRakyone'); return false;">Ayuda</a></p>
     </footer>
 
-    <!-- Barra inferior para Mobile (visible solo en pantallas angostas) -->
     <nav id="bottom-nav" class="bottom-nav" aria-label="Navegación móvil" hidden>
-        <a href="inicio.html"><span>🏠</span>Inicio</a>
-        <a href="ofertas.html"><span>🏷️</span>Ofertas</a>
-        <a href="reservas.html"><span>🧾</span>Reservas</a>
-        <a href="minoristas.html"><span>📦</span>Minoristas</a>
-        <a href="configuracion.html"><span>⚙️</span>Configuración</a>
+        <a href="#" onclick="navigate('f5-01-InicioDelComercio'); return false;"><span>🏠</span>Inicio</a>
+        <a href="#" onclick="navigate('f4-01-InventarioDeOfertas'); return false;"><span>🏷️</span>Ofertas</a>
+        <a href="#" onclick="navigate('f5-04-ReservasDeHoy'); return false;"><span>🧾</span>Reservas</a>
+        <a href="#" onclick="navigate('al-por-mayor'); return false;"><span>📦</span>Minoristas</a>
+        <a href="#" onclick="navigate('datos-local'); return false;"><span>⚙️</span>Configuración</a>
     </nav>
 
     <script src="../js/state.js"></script>
     <script src="../js/shared.js"></script>
+    <script>
+        function obtenerPendientes() {
+            return (state.reservasComercio || []).filter(r => r.estado === 'pendiente');
+        }
+
+        function simularEscaneo() {
+            const p = obtenerPendientes()[0];
+            if (p) document.getElementById('codigo-numerico').value = p.codigo;
+        }
+
+        function validarCodigoRecojo() {
+            const ingresado = document.getElementById('codigo-numerico').value.trim();
+            const err = document.getElementById('error-codigo');
+            const pendientes = obtenerPendientes();
+            const encontrada = pendientes.find(r => String(r.codigo) === ingresado);
+
+            if (!ingresadaValida(ingresado) || !encontrada) {
+                err.textContent = '⚠️ Código inválido o no corresponde a ninguna reserva pendiente de hoy.';
+                err.hidden = false;
+                return;
+            }
+            err.hidden = true;
+            sessionStorage.setItem('foodrakyone-ref-validar', encontrada.ref);
+            guardarEstado();
+            navigate('f5-10-entregaConfirmada');
+        }
+
+        function ingresadaValida(c) {
+            return /^\d{6}$/.test(c);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const pendientes = obtenerPendientes();
+            const refGuardada = sessionStorage.getItem('foodrakyone-ref-validar');
+            const activa = pendientes.find(r => r.ref === refGuardada) || pendientes[0];
+            const input = document.getElementById('codigo-numerico');
+            const card = document.getElementById('card-pendiente-ejemplo');
+
+            if (activa) {
+                input.value = activa.codigo;
+                card.innerHTML = `<strong>Pendiente: ${activa.ref} (Cód. ${activa.codigo})</strong><br>
+                    <small>${activa.producto} × ${activa.cantidad} · ${activa.consumidor} · S/${Number(activa.total).toFixed(2)}</small>`;
+            } else {
+                input.value = '';
+                card.innerHTML = '<strong>Sin reservas pendientes</strong><br><small>Todas las entregas de hoy fueron completadas.</small>';
+            }
+        });
+    </script>
 </body>
 
-</html> 
+</html>

@@ -34,7 +34,7 @@ function tarjeta(o) {
         <div class="offer-tag">${o.type} · <span class="verde">${o.discount}</span></div>
         <strong>${o.name}</strong>
         <div class="offer-price">${dinero(o.price)}</div>
-        <div class="offer-details">${o.store} · aprox. ${o.distance}<br>Original ${dinero(o.originalPrice)} · ${o.stock} ${o.unit} disponibles<br>Hoy 07/10 · Recojo 18:00–20:00</div>
+        <div class="offer-details"><a href="#" onclick="state.comercioPublicoSel='${o.store}'; navigate('ficha-comercio'); return false;">${o.store}</a> · aprox. ${o.distance}<br>Original ${dinero(o.originalPrice)} · ${o.stock} ${o.unit} disponibles<br>Hoy 07/10 · Recojo ${obtenerHorarioOferta(o)}</div>
         <button class="btn-green" onclick="navigate('producto',{id:${o.id}})">Ver oferta</button>
     </div>`;
 }

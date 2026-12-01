@@ -37,7 +37,7 @@ function pagarReserva(evento) {
 
     reserva.estadoPago = 'pagada';
     reserva.metodoPago = metodo.value;
-    if (!reserva.codigo) reserva.codigo = String(Math.floor(1000 + Math.random() * 9000));
+    if (!reserva.codigo) reserva.codigo = String(Math.floor(100000 + Math.random() * 900000));
 
     state.reservaSeleccionadaIndex = indiceReservaPago;
     sessionStorage.setItem('foodrakyone-reserva-seleccionada', String(indiceReservaPago));

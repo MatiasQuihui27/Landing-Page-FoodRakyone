@@ -2,7 +2,7 @@
 // Se carga en TODAS las pantallas, después de state.js.
 
 const app = document.getElementById('app');
-const PRIVADAS = ['descubrir', 'resultados', 'filtros', 'mapa', 'reservas', 'al-por-mayor', 'producto', 'favoritos'];
+const PRIVADAS = ['descubrir', 'resultados', 'filtros', 'mapa', 'reservas', 'al-por-mayor', 'producto', 'favoritos', 'ficha-comercio'];
 
 // Devuelve el archivo HTML que corresponde a una vista (y sus estados de error).
 function pageFor(view, p = {}) {
@@ -40,7 +40,7 @@ function renderHeader() {
     const on = state.loggedIn;
     ['menu', 'lnk-notif', 'lnk-cuenta', 'bottom-nav'].forEach(id => { document.getElementById(id).hidden = !on; });
     const v = document.body.dataset.view;
-    const activa = ['resultados', 'filtros', 'producto'].includes(v) ? 'descubrir'
+    const activa = ['resultados', 'filtros', 'producto', 'ficha-comercio'].includes(v) ? 'descubrir'
         : ['perfil-consumidor', 'datos-local', 'editar-perfil'].includes(v) ? 'perfil' : v;
     document.querySelectorAll('[data-v]').forEach(a => a.classList.toggle('active', a.dataset.v === activa));
 }

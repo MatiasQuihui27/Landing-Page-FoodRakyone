@@ -52,10 +52,35 @@ function renderCancelacionConfirmada(reserva, datos) {
 function mantenerReserva() {    navigate('reservas');   }
 
 function confirmarCancelacion() {
-    const reserva = state.reservas[indiceReservaCancelacion]
+    const reserva = state.reservas[indiceReservaCancelacion];
     if (!reserva) {
         renderSinReserva();
         return;
+    }
+    if (reserva.estado !== 'cancelada') {
+        const cant = Math.max(1, Number(reserva.n || reserva.cantidad || 1));
+        const oferta = (state.ofertas || []).find(o => o.id === reserva.ofertaId || o.name === reserva.nombre);
+        if (oferta) oferta.stock = Number(oferta.stock || 0) + cant;
+        const inv = (state.inventario || []).find(i => i.id === reserva.ofertaId || i.name === reserva.nombre);
+        if (inv) inv.stock = Number(inv.stock || 0) + cant;
+
+        if (reserva.referencia && Array.isArray(state.reservasComercio)) {
+            const idxCom = state.reservasComercio.findIndex(rc => rc.ref === reserva.referencia);
+            if (idxCom !== -1) {
+                const [eliminada] = state.reservasComercio.splice(idxCom, 1);
+                state.historialComercio.unshift({
+                    ref: eliminada.ref,
+                    consumidor: eliminada.consumidor,
+                    producto: eliminada.producto,
+                    cantidad: eliminada.cantidad,
+                    unidad: eliminada.unidad,
+                    total: eliminada.total,
+                    fecha: '07/10/2026, 18:30',
+                    codigo: eliminada.codigo,
+                    estado: 'cancelada'
+                });
+            }
+        }
     }
     reserva.estado = 'cancelada';
     state.reservaSeleccionadaIndex = indiceReservaCancelacion;

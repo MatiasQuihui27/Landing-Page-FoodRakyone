@@ -41,9 +41,12 @@ function renderCategoriasComercio() {
                 </div>
 
                 <div class="btn-group">
-                    <button class="btn" onclick="alert('Configuración guardada correctamente')">Guardar configuración</button>
-                    <button class="btn btn-outline" onclick="state.comercio.b2b = !state.comercio.b2b; renderCategoriasComercio()">
+                    <button class="btn" onclick="guardarEstado(); alert('Configuración guardada correctamente')">Guardar configuración</button>
+                    <button class="btn btn-outline" onclick="state.comercio.b2b = !state.comercio.b2b; guardarEstado(); renderCategoriasComercio()">
                         ${state.comercio.b2b ? 'Desactivar venta B2B' : 'Activar venta al por mayor'}
+                    </button>
+                    <button class="btn btn-outline" onclick="state.comercioPublicoSel = state.comercio.nombre; navigate('ficha-comercio')">
+                        Ver perfil público
                     </button>
                 </div>
             </div>

@@ -15,15 +15,15 @@
     <a class="skip" href="#app">Saltar al contenido</a>
 
     <header id="main-header">
-        <a class="logo" href="#" onclick="navigate('inicio'); return false;">
+        <a class="logo" href="#" onclick="navigate('f5-01-InicioDelComercio'); return false;">
             <img src="../assets/images/Logo.png" alt="Logo FoodRakyone" class="logo-img">
             <span>FoodRakyone</span>
         </a>
 
         <nav class="nav-links menu merchant-nav" aria-label="Principal">
-            <a href="#" data-v="inicio" onclick="navigate('inicio'); return false;">[Inicio]</a>
+            <a href="#" data-v="inicio" onclick="navigate('f5-01-InicioDelComercio'); return false;">[Inicio]</a>
             <a href="#" data-v="descubrir" onclick="navigate('f4-01-InventarioDeOfertas'); return false;">Ofertas</a>
-            <a href="#" data-v="reservas" onclick="navigate('reservas'); return false;">Reservas</a>
+            <a href="#" data-v="reservas" onclick="navigate('f5-04-ReservasDeHoy'); return false;">Reservas</a>
             <a href="#" data-v="al-por-mayor" onclick="navigate('al-por-mayor'); return false;">Minoristas</a>
             <a href="#" data-v="datos-local" onclick="navigate('datos-local'); return false;">Configuración</a>
         </nav>
@@ -52,50 +52,24 @@
 
                 <h2>Reserva correspondiente</h2>
                 <table class="detail-table" aria-label="Detalle de la reserva">
-                    <tbody>
-                        <tr class="is-header">
-                            <td>Reserva <span class="detail-sep">|</span> R-1042</td>
-                        </tr>
-                        <tr>
-                            <td>Consumidor <span class="detail-sep">|</span> Ana Torres</td>
-                        </tr>
-                        <tr>
-                            <td>Producto <span class="detail-sep">|</span> Pack de pan</td>
-                        </tr>
-                        <tr>
-                            <td>Cantidad <span class="detail-sep">|</span> 2 packs</td>
-                        </tr>
-                        <tr>
-                            <td>Monto pagado <span class="detail-sep">|</span> S/20.00</td>
-                        </tr>
-                        <tr>
-                            <td>Ventana <span class="detail-sep">|</span> 07/10/2026 · 18:00–20:00</td>
-                        </tr>
-                        <tr>
-                            <td>Código único <span class="detail-sep">|</span> 482731</td>
-                        </tr>
-                    </tbody>
+                    <tbody id="tabla-reserva-validada"></tbody>
                 </table>
 
                 <!-- Botones iniciales (antes de confirmar) -->
                 <div id="acciones-previas" class="btn-group">
                     <button type="button" id="btn-confirmar" class="btn">Confirmar entrega</button>
-                    <a href="pendientes.html" class="btn btn-outline">Cancelar</a>
+                    <button type="button" class="btn btn-outline" onclick="navigate('f5-04-ReservasDeHoy')">Cancelar</button>
                 </div>
 
                 <!-- Panel extra (se muestra al confirmar entrega) -->
                 <section id="panel-actualizacion" hidden>
                     <h2>Actualización del panel</h2>
-                    <div class="metrics-list">
-                        <p>Capital del mes: S/60.00 + S/20.00 = S/80.00</p>
-                        <p>Unidades del mes: 6 + 2 = 8</p>
-                        <p>Pendientes de hoy: 2 – 1 = 1</p>
-                    </div>
+                    <div class="metrics-list" id="resumen-metricas-actualizadas"></div>
 
                     <div class="action-stack">
-                        <a href="inicio.html" class="btn">Ver inicio actualizado</a>
-                        <a href="pendientes.html" class="btn btn-outline">Ver pendientes</a>
-                        <a href="f5-12-HistorialDelComercio.html" class="btn btn-outline">Ver historial</a>
+                        <button type="button" class="btn" onclick="navigate('f5-01-InicioDelComercio')">Ver inicio actualizado</button>
+                        <button type="button" class="btn btn-outline" onclick="navigate('f5-04-ReservasDeHoy')">Ver pendientes</button>
+                        <button type="button" class="btn btn-outline" onclick="navigate('f5-12-HistorialDelComercio')">Ver historial</button>
                     </div>
                 </section>
             </div>
@@ -106,16 +80,9 @@
                 <p>Validar el código identifica la reserva. Confirmar entrega cambia su estado a Recogida.</p>
                 <hr>
                 <h4>Impacto en métricas</h4>
-                <div class="metrics-list">
-                    <p>Capital: S/60.00 + S/20.00 = S/80.00</p>
-                    <p>Unidades: 6 + 2 = 8</p>
-                    <p>Pendientes: 2 – 1 = 1</p>
-                </div>
+                <div class="metrics-list" id="aside-metricas-previas"></div>
 
-                <div class="alert">
-                    <strong>Ana Torres · Contacto 912 345 678</strong><br>
-                    2 packs de pan sellados listos para entregar
-                </div>
+                <div class="alert" id="aside-consumidor-info"></div>
             </aside>
         </div>
     </main>
@@ -125,23 +92,102 @@
         <p><a href="#" onclick="alert('Centro de ayuda FoodRakyone'); return false;">Ayuda</a></p>
     </footer>
 
-    <!-- Barra inferior para Mobile (visible solo en pantallas angostas) -->
     <nav id="bottom-nav" class="bottom-nav" aria-label="Navegación móvil" hidden>
-        <a href="inicio.html"><span>🏠</span>Inicio</a>
-        <a href="ofertas.html"><span>🏷️</span>Ofertas</a>
-        <a href="reservas.html"><span>🧾</span>Reservas</a>
-        <a href="minoristas.html"><span>📦</span>Minoristas</a>
-        <a href="configuracion.html"><span>⚙️</span>Configuración</a>
+        <a href="#" onclick="navigate('f5-01-InicioDelComercio'); return false;"><span>🏠</span>Inicio</a>
+        <a href="#" onclick="navigate('f4-01-InventarioDeOfertas'); return false;"><span>🏷️</span>Ofertas</a>
+        <a href="#" onclick="navigate('f5-04-ReservasDeHoy'); return false;"><span>🧾</span>Reservas</a>
+        <a href="#" onclick="navigate('al-por-mayor'); return false;"><span>📦</span>Minoristas</a>
+        <a href="#" onclick="navigate('datos-local'); return false;"><span>⚙️</span>Configuración</a>
     </nav>
 
     <script src="../js/state.js"></script>
     <script src="../js/shared.js"></script>
     <script>
+        let reservaActual = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const ref = sessionStorage.getItem('foodrakyone-ref-validar');
+            const pendientes = (state.reservasComercio || []).filter(r => r.estado === 'pendiente');
+            reservaActual = pendientes.find(r => r.ref === ref) || pendientes[0];
+
+            if (!reservaActual) {
+                navigate('f5-04-ReservasDeHoy');
+                return;
+            }
+
+            const cap = Number(state.metricasComercio?.capital ?? 60);
+            const uni = Number(state.metricasComercio?.unidades ?? 6);
+            const cant = Number(reservaActual.cantidad || 1);
+            const tot = Number(reservaActual.total || 0);
+
+            document.getElementById('page-subtitle').textContent =
+                `Código ${reservaActual.codigo} · Se encontró la reserva ${reservaActual.ref}.`;
+
+            document.getElementById('tabla-reserva-validada').innerHTML = `
+                <tr class="is-header"><td>Reserva <span class="detail-sep">|</span> ${reservaActual.ref}</td></tr>
+                <tr><td>Consumidor <span class="detail-sep">|</span> ${reservaActual.consumidor}</td></tr>
+                <tr><td>Producto <span class="detail-sep">|</span> ${reservaActual.producto}</td></tr>
+                <tr><td>Cantidad <span class="detail-sep">|</span> ${cant} ${reservaActual.unidad}</td></tr>
+                <tr><td>Monto pagado <span class="detail-sep">|</span> S/${tot.toFixed(2)}</td></tr>
+                <tr><td>Ventana <span class="detail-sep">|</span> ${reservaActual.fecha} · ${reservaActual.ventana}</td></tr>
+                <tr><td>Código único <span class="detail-sep">|</span> ${reservaActual.codigo}</td></tr>`;
+
+            document.getElementById('aside-metricas-previas').innerHTML = `
+                <p>Capital: S/${cap.toFixed(2)} + S/${tot.toFixed(2)} = S/${(cap + tot).toFixed(2)}</p>
+                <p>Unidades: ${uni} + ${cant} = ${uni + cant}</p>
+                <p>Pendientes: ${pendientes.length} – 1 = ${Math.max(0, pendientes.length - 1)}</p>`;
+
+            document.getElementById('aside-consumidor-info').innerHTML =
+                `<strong>${reservaActual.consumidor} · Contacto ${reservaActual.telefono}</strong><br>
+                ${cant} ${reservaActual.unidad} de ${reservaActual.producto} listos para entregar`;
+        });
+
         document.getElementById('btn-confirmar').addEventListener('click', function () {
+            if (!reservaActual || reservaActual.estado === 'recogida') return;
+
+            const capPrev = Number(state.metricasComercio?.capital ?? 60);
+            const uniPrev = Number(state.metricasComercio?.unidades ?? 6);
+            const pendPrev = (state.reservasComercio || []).filter(r => r.estado === 'pendiente').length;
+            const cant = Number(reservaActual.cantidad || 1);
+            const tot = Number(reservaActual.total || 0);
+
+            reservaActual.estado = 'recogida';
+            state.metricasComercio.capital = capPrev + tot;
+            state.metricasComercio.unidades = uniPrev + cant;
+
+            state.historialComercio.unshift({
+                ref: reservaActual.ref,
+                consumidor: reservaActual.consumidor,
+                producto: reservaActual.producto,
+                cantidad: cant,
+                unidad: reservaActual.unidad,
+                total: tot,
+                fecha: '07/10/2026, 19:45',
+                codigo: reservaActual.codigo,
+                estado: 'recogida'
+            });
+
+            // Sincronizar también en la lista de reservas del consumidor (PA-84)
+            const resCons = (state.reservas || []).find(r =>
+                String(r.codigo) === String(reservaActual.codigo) || r.referencia === reservaActual.ref
+            );
+            if (resCons) {
+                resCons.estado = 'recogida';
+                resCons.fechaRecogida = 'el 07/10/2026 a las 19:45';
+            }
+
+            guardarEstado();
+
             document.title = 'FoodRakyone - Entrega confirmada';
             document.getElementById('page-title').textContent = 'Entrega confirmada — Recogida / métricas actualizadas';
-            document.getElementById('page-subtitle').textContent = 'R-1042 · Recogida · 07/10/2026, 19:45.';
-            document.getElementById('alert-message').textContent = 'Entregaste 2 packs de pan a Ana Torres. La reserva pasó a Recogida.';
+            document.getElementById('page-subtitle').textContent = `${reservaActual.ref} · Recogida · 07/10/2026, 19:45.`;
+            document.getElementById('alert-message').textContent =
+                `Entregaste ${cant} ${reservaActual.unidad} de ${reservaActual.producto} a ${reservaActual.consumidor}. La reserva pasó a Recogida.`;
+
+            document.getElementById('resumen-metricas-actualizadas').innerHTML = `
+                <p>Capital del mes: S/${capPrev.toFixed(2)} + S/${tot.toFixed(2)} = S/${state.metricasComercio.capital.toFixed(2)}</p>
+                <p>Unidades del mes: ${uniPrev} + ${cant} = ${state.metricasComercio.unidades}</p>
+                <p>Pendientes de hoy: ${pendPrev} – 1 = ${Math.max(0, pendPrev - 1)}</p>`;
 
             const accionesPrevias = document.getElementById('acciones-previas');
             accionesPrevias.hidden = true;
