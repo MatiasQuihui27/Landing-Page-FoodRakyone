@@ -38,7 +38,15 @@
     <main id="app" class="container">
 <p class="crumb">Inicio> Mapa</p><h1>Mapa de excedentes</h1>
         <p class="subtitle">Comercios con ofertas a 1 km o menos de Av. Canadá 100, La Victoria.</p>
-        <div class="placeholder-graphic mapa">🗺️<br><strong>Mapa de ofertas cercanas</strong></div>
+        <div class="placeholder-graphic mapa">
+            <img src="../assets/images/mapa-recojo.png"
+                 alt="Mapa de ofertas cercanas"
+                class="mapa-img"
+                id="mapa-img">
+        </div>
+        <div class="btn-group">
+            <button type="button" class="btn" style="width: 100%;" onclick="mostrarMiUbicacion()">Mi ubicación</button><br>
+        </div>
         <div class="card-grid"><div class="offer-card"><strong>📍 Bodega San Luis</strong>
             <small>Leche sellada 1 L · 0.4 km · S/4.00</small>
             <button class="btn-outline" onclick="navigate('producto',{id:2})">Ver oferta</button></div><div class="offer-card"><strong>📍 Frutería El Sol</strong>
